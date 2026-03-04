@@ -1,4 +1,6 @@
 import { BalanceDashboard } from "@/components/dynamic/BalanceDashboard.lazy";
+import { NetworkDashboard } from "@/components/dynamic/NetworkDashboard.lazy";
+import { SendEthDashboard } from "@/components/dynamic/SendEthDashboard.lazy";
 import { WalletDashboard } from "@/components/dynamic/WalletDashboard.lazy";
 import { Suspense } from "react";
 
@@ -19,6 +21,8 @@ export default function DashboardPage() {
           <div className="grid md:grid-cols-2 gap-8">
             <WalletDashboard />
             <BalanceDashboard />
+            <NetworkDashboard />
+            <SendEthDashboard />
           </div>
         </Suspense>
       </div>
