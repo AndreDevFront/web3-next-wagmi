@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Web3 Token Dashboard
 
-## Getting Started
+dApp enterprise-grade construída com Next.js 15, Wagmi v2 e TypeScript.
 
-First, run the development server:
+![Token Dashboard](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
+![Wagmi](https://img.shields.io/badge/Wagmi-v2-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-38bdf8?logo=tailwindcss)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Funcionalidades
+
+- 🔐 **Connect Wallet** — MetaMask com shortening de endereço e ENS resolution
+- 💰 **Saldo ETH em tempo real** — atualização automática a cada bloco (~12s)
+- 🌐 **Multi-chain** — Ethereum, Sepolia, Polygon e Base com troca de rede
+- 📤 **Send ETH** — formulário com validação, estados de loading e link Etherscan
+- ⚡ **Block number ao vivo** — conexão em tempo real com a blockchain
+
+## 🛠️ Stack
+
+| Tecnologia     | Versão | Função                         |
+| -------------- | ------ | ------------------------------ |
+| Next.js        | 15     | Framework React com App Router |
+| Wagmi          | v2     | Hooks React para blockchain    |
+| Viem           | v2     | Cliente RPC type-safe          |
+| TanStack Query | v5     | Cache e estado assíncrono      |
+| TypeScript     | 5      | Tipagem estática               |
+| Tailwind CSS   | 3      | Estilização utilitária         |
+
+## 🏗️ Arquitetura
+
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── providers.tsx       # WagmiProvider + QueryClientProvider
+│   └── dashboard/          # Página principal
+├── components/
+│   ├── web3/               # Smart Components (lógica Web3)
+│   └── ui/                 # Dumb Components (UI pura)
+├── components/dynamic/     # Lazy loading (ssr: false)
+├── hooks/                  # Custom hooks Web3
+└── lib/
+    └── web3/               # Config Wagmi, chains, metadados
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Padrão Smart/Dumb Components:**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `hooks/` → lógica Web3 isolada e reutilizável
+- `components/web3/` → orquestração (Smart)
+- `components/ui/` → UI pura e testável (Dumb)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Como rodar localmente
 
-## Learn More
+```bash
+# Clone o repositório
+git clone https://github.com/andredevfront/web3-next-wagmi
 
-To learn more about Next.js, take a look at the following resources:
+# Instale as dependências
+cd web3-next-wagmi
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Configure as variáveis de ambiente
+cp .env.example .env.local
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Rode o projeto
+npm run dev
+```
 
-## Deploy on Vercel
+Acesse `http://localhost:3000`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔗 Redes suportadas
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Rede             | Chain ID | Tipo     |
+| ---------------- | -------- | -------- |
+| Ethereum Mainnet | 1        | Produção |
+| Sepolia          | 11155111 | Testnet  |
+| Polygon          | 137      | Produção |
+| Base             | 8453     | Produção |
+
+## 📚 Aprendizados técnicos
+
+- `useBalance` + `useBlockNumber` para dados on-chain em tempo real
+- `useSendTransaction` + `useWaitForTransactionReceipt` para UX completa de transação
+- `useChainId` + `useSwitchChain` para multi-chain UX
+- `dynamic` + `ssr: false` para componentes Web3 no App Router
+- Tipos nativos do Wagmi (`Connector`, `readonly`) evitando conflitos de tipagem
+
+## 👨‍💻 Autor
+
+**André Luz da Silva**  
+Frontend Developer | Web3 Developer  
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-blue?logo=linkedin)](https://linkedin.com/in/andre-luz-da-silva-front-end/)
+[![GitHub](https://img.shields.io/badge/GitHub-black?logo=github)](https://github.com/andredevfront)
